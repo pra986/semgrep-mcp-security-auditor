@@ -212,7 +212,7 @@ class SemgrepMCPSecurityAuditor:
                 audit_log=audit_log,
                 error_message=msg,
             )
-        except (RuntimeError, ValueError, TimeoutError, OSError) as exc:
+        except (RuntimeError, ValueError, OSError) as exc:
             msg = f"Semgrep MCP scan failed: {exc}"
             self._log(audit_log, msg)
             return SecurityAuditReport(
