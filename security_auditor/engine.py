@@ -6,7 +6,7 @@ import math
 import re
 import subprocess
 from collections import Counter
-from typing import Callable, Sequence
+from collections.abc import Callable, Sequence
 
 import httpx
 
@@ -212,7 +212,7 @@ class SemgrepMCPSecurityAuditor:
                 audit_log=audit_log,
                 error_message=msg,
             )
-        except Exception as exc:
+        except (RuntimeError, ValueError, TimeoutError, OSError) as exc:
             msg = f"Semgrep MCP scan failed: {exc}"
             self._log(audit_log, msg)
             return SecurityAuditReport(
